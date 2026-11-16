@@ -4,7 +4,7 @@
 
 ok = 0; n = 0;
 
-% --- F1B1. Table 6, column 'Amount of Waste': 30 values; stream positions 2710-2739
+% --- F2B1. Table 6, column 'Amount of Waste': 30 values; stream positions 2710-2739
 if exist('OCTAVE_VERSION', 'builtin')
   rand('state', load('mt19937_seed5489_state.txt'));
 else
@@ -17,10 +17,10 @@ pub = [376.122, 339.786, 463.5, 548.34, 551.1, 550.002, 361.116, 463.326, 562.48
 tol = [0.0005000000005, 0.0005000000005, 0.05000000005000001, 0.0050000000050000005, 0.05000000005000001, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.05000000005000001, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0050000000050000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0005000000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0005000000005, 0.0050000000050000005, 0.05000000005000001, 0.0005000000005]';
 cl = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]' == 1;
 k = abs(pub - g) <= tol & cl;
-fprintf('F1B1: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
+fprintf('F2B1: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
 ok = ok + nnz(k); n = n + nnz(cl);
 
-% --- F1B2. Table 6, column 'X Coordinate': 17 values; stream positions 8402-8418
+% --- F2B2. Table 6, column 'X Coordinate': 17 values; stream positions 8402-8418
 if exist('OCTAVE_VERSION', 'builtin')
   rand('state', load('mt19937_seed5489_state.txt'));
 else
@@ -33,10 +33,10 @@ pub = [1.92, 2.46, 3.87, 0.74, 2.43, 0.36, 3.94, 1.97, 1.18, 0.4, 0.4, 4.64, 1.0
 tol = [0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.05000000005000001, 0.05000000005000001, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.05000000005000001, 0.05000000005000001, 0.0050000000050000005]';
 cl = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]' == 1;
 k = abs(pub - g) <= tol & cl;
-fprintf('F1B2: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
+fprintf('F2B2: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
 ok = ok + nnz(k); n = n + nnz(cl);
 
-% --- F1B3. Table 6, column 'Y Coordinate': 15 values; stream positions 8434-8448
+% --- F2B3. Table 6, column 'Y Coordinate': 15 values; stream positions 8434-8448
 if exist('OCTAVE_VERSION', 'builtin')
   rand('state', load('mt19937_seed5489_state.txt'));
 else
@@ -49,7 +49,7 @@ pub = [4.27, 4.55, 1.67, 2.35, 0.01, 1.55, 2.43, 1.31, 3.42, 4.56, 2.85, 1.33, 4
 tol = [0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005, 0.0050000000050000005]';
 cl = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]' == 1;
 k = abs(pub - g) <= tol & cl;
-fprintf('F1B3: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
+fprintf('F2B3: %d of %d claimed values reproduced\n', nnz(k), nnz(cl));
 ok = ok + nnz(k); n = n + nnz(cl);
 
 fprintf('\n%d of %d claimed values reproduced in MATLAB/Octave.\n', ok, n);

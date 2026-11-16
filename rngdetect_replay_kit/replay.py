@@ -17,23 +17,31 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 GEN = {}
 
-# --- F1B1. Table 6, column 'Amount of Waste': 30 values; numpy_legacy:uniform, seed 5489, stream positions 2710-2739
+# --- F1B1. Table 2, row 'row 3': 10 values; matlab_v4:uniform, seed 10, stream positions 212-221
+# MATLAB: rand('seed', 10); rand(222, 1)  -- positions 212-221 of that output,
+# exported from MATLAB itself into matlab_matlab_v4_uniform_seed10_212-221.txt (one draw per line, full precision)
+stream = np.full(222, np.nan)
+stream[212:222] = np.loadtxt(HERE / 'matlab_matlab_v4_uniform_seed10_212-221.txt', ndmin=1)
+u = stream[212:222]
+GEN['F1B1'] = 0 + 1 * u   # uniform on [0, 1)
+
+# --- F2B1. Table 6, column 'Amount of Waste': 30 values; numpy_legacy:uniform, seed 5489, stream positions 2710-2739
 rs = np.random.RandomState(5489)
 stream = rs.random_sample(2740)   # np.random.uniform / random_sample; MATLAB rng('default'); rand
 u = stream[2710:2740]
-GEN['F1B1'] = 299.99951222434595 + 300.00092393754636 * u   # uniform on [299.99951222434595, 600.0004361618924)
+GEN['F2B1'] = 299.99951222434595 + 300.00092393754636 * u   # uniform on [299.99951222434595, 600.0004361618924)
 
-# --- F1B2. Table 6, column 'X Coordinate': 17 values; numpy_legacy:uniform, seed 5489, stream positions 8402-8418
+# --- F2B2. Table 6, column 'X Coordinate': 17 values; numpy_legacy:uniform, seed 5489, stream positions 8402-8418
 rs = np.random.RandomState(5489)
 stream = rs.random_sample(8419)   # np.random.uniform / random_sample; MATLAB rng('default'); rand
 u = stream[8402:8419]
-GEN['F1B2'] = 0 + 5 * u   # uniform on [0, 5)
+GEN['F2B2'] = 0 + 5 * u   # uniform on [0, 5)
 
-# --- F1B3. Table 6, column 'Y Coordinate': 15 values; numpy_legacy:uniform, seed 5489, stream positions 8434-8448
+# --- F2B3. Table 6, column 'Y Coordinate': 15 values; numpy_legacy:uniform, seed 5489, stream positions 8434-8448
 rs = np.random.RandomState(5489)
 stream = rs.random_sample(8449)   # np.random.uniform / random_sample; MATLAB rng('default'); rand
 u = stream[8434:8449]
-GEN['F1B3'] = 0 + 5 * u   # uniform on [0, 5)
+GEN['F2B3'] = 0 + 5 * u   # uniform on [0, 5)
 
 # --- compare with the published values ----------------------------------------------
 rows = list(csv.DictReader(open(HERE / 'published_values.csv', encoding='utf-8')))

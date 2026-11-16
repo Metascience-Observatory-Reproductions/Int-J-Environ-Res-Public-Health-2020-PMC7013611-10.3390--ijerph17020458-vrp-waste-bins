@@ -1,4 +1,4 @@
-% Regenerate Table 6 of Wu et al., Int J Environ Res Public Health 2020, 17(2), 458.
+% Regenerate Tables 6 and 2 of Wu et al., Int J Environ Res Public Health 2020, 17(2), 458.
 % Runs in MATLAB and in GNU Octave.
 %
 % MATLAB's default generator (a fresh session, or rng('default')) is the Mersenne Twister seeded
@@ -35,4 +35,28 @@ fprintf('Y Coordinate: %d of %d claimed cells reproduced\n', nnz(kY & okY), nnz(
 fprintf('not claimed, and indeed different: X %d of 3, Y %d of 2\n', nnz(~kX([21 24 29])), nnz(~kY([24 29])));
 ok = nnz(kA) + nnz(kX & okX) + nnz(kY & okY);
 n = 30 + nnz(okX) + nnz(okY);
+
+% ---- Table 2 (allocation of 10 smart waste bins) --------------------------------------------
+% MATLAB's legacy v4 generator: rand('seed', 10). It switches rand to legacy mode, so it comes
+% last. Octave's rand('seed', ...) is a different generator, so Octave reads draws 202-221
+% (0-based) exported from MATLAB itself.
+if exist('OCTAVE_VERSION', 'builtin')
+  d = load('matlab_v4_rand_seed10_draws202-221.txt');
+else
+  rand('seed', 10);
+  d = rand(222, 1);
+  d = d(203:222);
+end
+part1 = ceil(3 * d(1:10));            % vehicle of each bin (V = 3)
+part3 = round(d(11:20) * 1e4) / 1e4;  % "randomly generated between 0-1"
+[~, part4] = sort(d(11:20));          % bins by ascending part 3 (derived, not drawn)
+T = dlmread('table2_particle_encoding.csv', ',', 1, 1);   % columns: Part 1, Part 2, Part 3, Part 4
+k1 = part1 == T(:, 1);
+k3 = abs(part3 - T(:, 3)) < 1e-9;
+k4 = part4 == T(:, 4);
+fprintf('Table 2 Part 1 (vehicle): %d of 10 reproduced\n', nnz(k1));
+fprintf('Table 2 Part 3 (random 0-1): %d of 10 reproduced\n', nnz(k3));
+fprintf('Table 2 Part 4 (visiting order): %d of 10 reproduced (derived)\n', nnz(k4));
+ok = ok + nnz(k1) + nnz(k3) + nnz(k4);
+n = n + 30;
 fprintf('\n%d of %d claimed cells reproduced in MATLAB/Octave.\n', ok, n);

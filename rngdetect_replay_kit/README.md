@@ -8,15 +8,16 @@ columns, neighbouring blocks or other tables, and it does not judge what the pap
 | check | result |
 |---|---|
 | emitted `replay.py` = the detector's stream definitions | True |
-| `python replay.py` | 43 of 61 claimed values reproduced (7 more within one unit of the last printed digit) (11 more within the screen's fit tolerance). |
+| `python replay.py` | 53 of 71 claimed values reproduced (7 more within one unit of the last printed digit) (11 more within the screen's fit tolerance). |
 | `Rscript replay.R` | not applicable |
 | `octave replay.m` | 43 of 61 claimed values reproduced in MATLAB/Octave. |
 
 | block | where | generator, seed | stream positions | map | values |
 |---|---|---|---|---|---|
-| F1B1 | Table 6, column 'Amount of Waste' | `numpy_legacy:uniform`, 5489 | 2710-2739 | `299.99951222434595 + 300.00092393754636 * u` | 30 claimed; best map misses by 5.75 rounding steps |
-| F1B2 | Table 6, column 'X Coordinate' | `numpy_legacy:uniform`, 5489 | 8402-8418 | `0 + 5 * u` | 16 claimed |
-| F1B3 | Table 6, column 'Y Coordinate' | `numpy_legacy:uniform`, 5489 | 8434-8448 | `0 + 5 * u` | 15 claimed |
+| F1B1 | Table 2, row 'row 3' | `matlab_v4:uniform`, 10 | 212-221 | `0 + 1 * u` | 10 claimed |
+| F2B1 | Table 6, column 'Amount of Waste' | `numpy_legacy:uniform`, 5489 | 2710-2739 | `299.99951222434595 + 300.00092393754636 * u` | 30 claimed; best map misses by 5.75 rounding steps |
+| F2B2 | Table 6, column 'X Coordinate' | `numpy_legacy:uniform`, 5489 | 8402-8418 | `0 + 5 * u` | 16 claimed |
+| F2B3 | Table 6, column 'Y Coordinate' | `numpy_legacy:uniform`, 5489 | 8434-8448 | `0 + 5 * u` | 15 claimed |
 
 Notes:
 - `published` is the value as the screen read it. For tables, `cell_text` in `published_values.csv`

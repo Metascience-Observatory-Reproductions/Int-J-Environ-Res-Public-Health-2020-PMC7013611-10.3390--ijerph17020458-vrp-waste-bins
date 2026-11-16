@@ -71,8 +71,9 @@ for col, arr, start, blk, p in [('X', X, 8398, bx, 21), ('X', X, 8398, bx, 24), 
     print(f'   point {p} {col}: printed {v:.2f}, slot value {blk[SLOT[p - 1]]:.2f} (draw {start + SLOT[p - 1]}); '
           f'printed value found in the X block at {inx}, in the Y block at {iny}')
 
-print('\n7. Table 2 (worked example of the particle encoding): ten 4-decimal values 0.7358 ... 0.7460')
-t2 = np.array([0.7358, 0.4398, 0.6832, 0.3605, 0.0735, 0.0884, 0.9307, 0.3978, 0.3530, 0.7460])
+print('\n7. Table 2 (worked example of the particle encoding of section 4.2): not from the seed-5489 stream')
+T2 = list(csv.DictReader(open(HERE / 'table2_particle_encoding.csv', encoding='utf-8')))
+t2 = np.array([float(r['Part 3 (random 0-1)']) for r in T2])
 for seed in (5489, 0):
     ss = np.random.RandomState(seed).random_sample(30000)
     r4 = np.round(ss, 4)
@@ -85,3 +86,15 @@ print(f'   unused slot 20 of the blocks (draws 8417 and 8449, 0-based): X {5 * s
 print(f'   draws 8397 and 8429 (the neighbours of the X block): {5 * s[8397]:.2f} and {5 * s[8429]:.2f}; '
       f'draw 8461, after the Y block: {5 * s[8461]:.2f}')
 print('   first five "original" amounts (Amount/0.6): ' + ', '.join(f'{v:.2f}' for v in orig[:5]))
+print('\n9. Table 2 is internally consistent; the text sub-paths follow from it')
+v = [int(r['Part 1 (vehicle)']) for r in T2]
+p4 = [int(r['Part 4 (visiting order)']) for r in T2]
+print(f'   Part 4 = bins sorted by ascending Part 3: {list(np.argsort(t2, kind="stable") + 1) == p4}')
+print('   (Part 4 is the argsort of Part 3: its first entry, bin 5, has the smallest value, 0.0735)')
+# The text's sub-paths come out when Part 4 is read as the order number of each bin instead
+paths = {k: sorted((b for b in range(1, 11) if v[b - 1] == k), key=lambda b: p4[b - 1]) for k in (1, 2, 3)}
+print('   sub-paths when Part 4 is read as each bin\'s order number: ' + '; '.join(f'{k}: 0-' + '-'.join(map(str, b)) + '-0' for k, b in paths.items()))
+print('   text: sub-path1 0-4-10-3-9-0, sub-path 2 0-7-2-5-0, sub-path 3 0-8-6-1-0; equal: '
+      f'{paths == {1: [4, 10, 3, 9], 2: [7, 2, 5], 3: [8, 6, 1]}}')
+print('   Part 1 is a vehicle number 1-3 for each of 10 bins: chance of one specific sequence = 3**-10 = '
+      f'{3.0 ** -10:.2e}; Part 3 is ten 4-decimal values: chance of one specific set = 1e-40')
