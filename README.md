@@ -12,6 +12,10 @@
 
 Hailin Wu, Fengming Tao, Qingqing Qiao, Mengjun Zhang. "A Chance-Constrained Vehicle Routing Problem for Wet Waste Collection and Transportation Considering Carbon Emissions." *International Journal of Environmental Research and Public Health* 2020, 17(2), 458. [doi:10.3390/ijerph17020458](https://doi.org/10.3390/ijerph17020458) · [Europe PMC](https://europepmc.org/article/PMC/PMC7013611).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Table
 
 Table 6, "Information about the Depot and Smart Waste Bins.", lists a depot and 30 smart waste bins (Point, X Coordinate, Y Coordinate, Amount of Waste). Section 5.2.1 (Experimental Design) says:
@@ -194,7 +198,3 @@ cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
 **Funding stated** (Funding; Acknowledgments). "This research received no external funding." The Acknowledgments say: "The funding supports from the Natural Science Foundation Project of Chongqing (cstc2019jcyj-msxmX0100)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
